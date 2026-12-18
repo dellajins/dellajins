@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EarthQuest: Explore Science</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17352f;
+      --muted: #58716a;
+      --green: #19765c;
+      --green-dark: #105941;
+      --cream: #f5f8ee;
+      --card: #fff;
+      --line: #dce8dd;
+      --shadow: 0 12px 32px rgb(26 64 48 / 9%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .hero {
+      padding: 38px 20px 34px;
+      color: white;
+      text-align: center;
+      background: radial-gradient(circle at 80% 5%, #a8d98b 0 8%, transparent 8.5%),
+        linear-gradient(135deg, #105941, #21866a 62%, #70ae6b);
+    }
+    .hero .planet { font-size: 2rem; }
+    .hero h1 { margin: 5px 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    .hero p { max-width: 640px; margin: 0 auto; color: #e7f5e8; font-size: 1.08rem; }
+    .credits { margin-top: 16px; color: #e7f5e8; font-size: .92rem; }
+    main { width: min(1050px, calc(100% - 32px)); margin: 26px auto 50px; }
+    .subject-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+    .subject-tab, .game-tab {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    .subject-tab {
+      min-height: 58px;
+      border-radius: 15px;
+      font-weight: 750;
+      box-shadow: 0 3px 10px rgb(26 64 48 / 4%);
+    }
+    .subject-tab:hover, .game-tab:hover { border-color: #7ab99a; transform: translateY(-1px); }
+    .subject-tab[aria-selected="true"] { color: white; border-color: var(--green); background: var(--green); }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 18px; align-items: start; }
+    .sidebar, .content-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .sidebar { padding: 17px; }
+    .sidebar h2 { margin: 0 0 12px; font-size: 1rem; }
+    .game-list { display: grid; gap: 8px; }
+    .game-tab { padding: 11px 12px; border-radius: 12px; text-align: left; }
+    .game-tab[aria-pressed="true"] { border-color: #7ab99a; background: #eaf5ed; color: var(--green-dark); font-weight: 700; }
+    .content-card { min-height: 400px; padding: clamp(20px, 4vw, 34px); }
+    .eyebrow { color: var(--green); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h2 { line-height: 1.2; }
+    .content-card h2 { margin: 5px 0 10px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    .description { max-width: 680px; color: var(--muted); }
+    .fact-box { margin: 20px 0; padding: 15px 17px; border-left: 4px solid #78b96f; border-radius: 8px; background: #f0f7eb; }
+    .fact-box strong { display: block; margin-bottom: 3px; }
+    .challenge { margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .challenge h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .options { display: grid; gap: 9px; margin-top: 12px; }
+    .option {
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: white;
+      cursor: pointer;
+      text-align: left;
+    }
+    .option:hover:not(:disabled) { border-color: var(--green); background: #f5fbf5; }
+    .option:disabled { cursor: default; opacity: .8; }
+    .option.correct { border-color: #36996a; background: #e7f6eb; }
+    .option.incorrect { border-color: #d28a54; background: #fff3e8; }
+    .feedback { min-height: 28px; margin-top: 12px; font-weight: 700; }
+    .feedback.good { color: #176f45; }
+    .feedback.try { color: #9a5524; }
+    .start-card { padding: 28px; text-align: center; }
+    .start-card .big-icon { font-size: 3.4rem; }
+    .start-card h2 { margin-top: 5px; }
+    .start-card p { color: var(--muted); }
+    .start-card button {
+      margin-top: 10px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: var(--green);
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .start-card button:hover { background: var(--green-dark); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+      .game-list { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .subject-tabs { grid-template-columns: repeat(2, 1fr); }
+      main { width: min(100% - 20px, 1050px); }
+      .hero { padding: 28px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="planet" aria-hidden="true">🌍</div>
+    <h1>EarthQuest: Explore Science</h1>
+    <p>Welcome to the game! Let’s discover more about science and our amazing planet.</p>
+    <div class="credits">Made by: Della Jins &amp; Malli Tejaswi</div>
+  </header>
+  <main>
+    <nav class="subject-tabs" aria-label="Science subjects" id="subjectTabs"></nav>
+    <div class="layout">
+      <aside class="sidebar">
+        <h2 id="gameListTitle">Choose a mini-game</h2>
+        <div class="game-list" id="gameList"></div>
+      </aside>
+      <section class="content-card" id="gameContent" aria-live="polite">
+        <div class="start-card">
+          <div class="big-icon" aria-hidden="true">🧭</div>
+          <h2>Choose your science adventure</h2>
+          <p>Pick Chemistry, Physics, Biology, or Geography above, then select a mini-game to explore a topic and try a challenge.</p>
+          <button type="button" id="startButton">Start exploring</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const subjects = {
+      Chemistry: {
+        icon: "🧪",
+        fact: "Chemistry studies matter—what things are made of, how their properties differ, and how they change.",
+        games: [
+          {
+            title: "Clean Water Chemistry Lab",
+            description: "Test virtual polluted water with a pH indicator, then choose treatment steps to help clean a river. Each level introduces a pollutant and explains the chemistry behind cleanup.",
+            fact: "Filtering can remove many suspended particles. Activated charcoal can trap some dissolved substances, but no single treatment removes every pollutant.",
+            question: "Which method is best for removing visible bits of dirt from water?",
+            options: ["Filtration", "Adding more dirt", "Heating it until it disappears"],
+            answer: 0,
+            explanation: "A filter can trap many solid particles. The water may still need other treatment before it is safe to drink."
+          },
+          {
+            title: "Acid Rain Rescue",
+            description: "Test virtual rain and soil with a pH meter, then choose ways to protect a forest and lake. Learn how acids and pollution can affect ecosystems.",
+            fact: "The pH scale describes how acidic or alkaline a solution is. A lower pH means a more acidic solution.",
+            question: "On the pH scale, which reading is more acidic?",
+            options: ["pH 3", "pH 7", "pH 10"],
+            answer: 0,
+            explanation: "pH 3 is more acidic than pH 7 or 10. Pure water is approximately pH 7."
+          }
+        ]
+      },
+      Physics: {
+        icon: "⚡",
+        fact: "Physics explores energy, forces, motion, electricity, heat, light, and how the universe works.",
+        games: [
+          {
+            title: "Power the Planet",
+            description: "Build a clean-energy system by positioning wind turbines and solar panels, then store and distribute electricity to a town.",
+            fact: "Solar panels convert light energy into electrical energy. Wind turbines convert moving air’s kinetic energy into electrical energy.",
+            question: "What energy source makes a solar panel generate electricity?",
+            options: ["Sunlight", "Sound from a speaker", "Water pressure underground"],
+            answer: 0,
+            explanation: "Solar panels use sunlight and convert its energy into electricity."
+          },
+          {
+            title: "Hydro Power Engineer",
+            description: "Design a small hydroelectric dam by adjusting water depth and gate openings. Generate electricity while avoiding harm to nearby habitats.",
+            fact: "Water pressure increases with depth. Flowing or falling water can turn a turbine connected to an electric generator.",
+            question: "Where is water pressure greatest in a still lake?",
+            options: ["Near the bottom", "At the surface", "It is always zero"],
+            answer: 0,
+            explanation: "Pressure increases with depth because more water is pressing down from above."
+          }
+        ]
+      },
+      Geography: {
+        icon: "🗺️",
+        fact: "Geography studies places, landscapes, weather, people, and how humans and the environment affect one another.",
+        games: [
+          {
+            title: "Plan a Greener City",
+            description: "Use a map to place parks, homes, bike paths, and public transport. Reduce travel pollution while considering rivers, hills, and where people live.",
+            fact: "Maps help us understand where features are and how places connect. A city’s layout can influence travel and access to green spaces.",
+            question: "Which choice can help reduce car trips around a city?",
+            options: ["Add useful public transport and safe bike paths", "Build homes far from every service", "Remove all sidewalks"],
+            answer: 0,
+            explanation: "Convenient public transport and safe bike paths give people alternatives to driving."
+          },
+          {
+            title: "Flood-Smart Map",
+            description: "Study rivers and low-lying areas on a map, then place homes, trees, and wetlands to reduce flood damage.",
+            fact: "Low-lying areas near rivers may be more likely to flood. Wetlands can hold water and provide important wildlife habitat.",
+            question: "Where is it generally safer to build a home?",
+            options: ["On higher ground away from a floodplain", "In the lowest part of a river valley", "Directly in a wetland"],
+            answer: 0,
+            explanation: "Higher ground away from a floodplain is generally less exposed to river flooding."
+          },
+          {
+            title: "Green Explorer",
+            description: "Use a compass, thermometer, rain gauge, and wind vane to survey a map. Use your readings to find suitable places for renewable energy and trees.",
+            fact: "A compass shows direction, a thermometer measures temperature, a rain gauge measures rainfall, and a wind vane shows wind direction.",
+            question: "Which instrument measures how much rain has fallen?",
+            options: ["Rain gauge", "Compass", "Wind vane"],
+            answer: 0,
+            explanation: "A rain gauge collects and measures rainfall."
+          }
+        ]
+      },
+      Biology: {
+        icon: "🌱",
+        fact: "Biology is the study of living things, including their structure, growth, needs, and relationships with the environment.",
+        games: [
+          {
+            title: "Explore the Living World",
+            description: "Identify plants and animals, build food chains, and discover how living things depend on their habitats.",
+            fact: "A food chain shows how energy passes between organisms. Producers such as plants make their own food, while consumers eat other organisms.",
+            question: "In a simple food chain, what is a plant usually called?",
+            options: ["A producer", "A decomposer only", "A predator"],
+            answer: 0,
+            explanation: "Plants are producers because they make food using energy from sunlight."
+          },
+          {
+            title: "Cell Quest",
+            description: "Explore a cell and match each part—like the nucleus and mitochondria—to its job.",
+            fact: "The nucleus contains most of a cell’s genetic information. Mitochondria release usable energy from food for the cell.",
+            question: "Which cell part contains most of the cell’s genetic information?",
+            options: ["Nucleus", "Cell membrane", "Mitochondrion"],
+            answer: 0,
+            explanation: "The nucleus contains most of the cell’s DNA and helps direct cell activities."
+          }
+        ]
+      }
+    };
+
+    const subjectTabs = document.querySelector("#subjectTabs");
+    const gameList = document.querySelector("#gameList");
+    const content = document.querySelector("#gameContent");
+    let activeSubject = null;
+    let activeGame = null;
+
+    function showWelcome() {
+      activeSubject = null;
+      activeGame = null;
+      subjectTabs.querySelectorAll("button").forEach(button => button.setAttribute("aria-selected", "false"));
+      gameList.innerHTML = "";
+      document.querySelector("#gameListTitle").textContent = "Choose a mini-game";
+      content.innerHTML = `<div class="start-card"><div class="big-icon" aria-hidden="true">🧭</div>
+        <h2>Choose your science adventure</h2>
+        <p>Pick Chemistry, Physics, Biology, or Geography above, then select a mini-game to explore a topic and try a challenge.</p>
+        <button type="button" id="startButton">Start exploring</button></div>`;
+      document.querySelector("#startButton").addEventListener("click", () => selectSubject("Chemistry"));
+    }
+
+    function selectSubject(name) {
+      activeSubject = name;
+      activeGame = null;
+      subjectTabs.querySelectorAll("button").forEach(button =>
+        button.setAttribute("aria-selected", String(button.dataset.subject === name)));
+      document.querySelector("#gameListTitle").textContent = `${subjects[name].icon} ${name} mini-games`;
+      gameList.innerHTML = "";
+      subjects[name].games.forEach((game, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "game-tab";
+        button.textContent = game.title;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => selectGame(index));
+        gameList.append(button);
+      });
+      content.innerHTML = `<div class="start-card"><div class="big-icon" aria-hidden="true">${subjects[name].icon}</div>
+        <h2>${name}</h2><p>${subjects[name].fact}</p>
+        <p>Choose a mini-game from the list to begin.</p></div>`;
+    }
+
+    function selectGame(index) {
+      activeGame = subjects[activeSubject].games[index];
+      gameList.querySelectorAll("button").forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+      renderGame();
+    }
+
+    function renderGame() {
+      const game = activeGame;
+      content.innerHTML = `<div class="eyebrow">${subjects[activeSubject].icon} ${activeSubject}</div>
+        <h2></h2><p class="description"></p>
+        <div class="fact-box"><strong>Science fact</strong><span></span></div>
+        <div class="challenge"><h3>Quick challenge</h3><p class="question"></p>
+        <div class="options"></div><div class="feedback" role="status" aria-live="polite"></div></div>`;
+      content.querySelector("h2").textContent = game.title;
+      content.querySelector(".description").textContent = game.description;
+      content.querySelector(".fact-box span").textContent = game.fact;
+      content.querySelector(".question").textContent = game.question;
+      const options = content.querySelector(".options");
+      game.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.textContent = option;
+        button.addEventListener("click", () => answerChallenge(index));
+        options.append(button);
+      });
+    }
+
+    function answerChallenge(choice) {
+      const buttons = [...content.querySelectorAll(".option")];
+      const feedback = content.querySelector(".feedback");
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === activeGame.answer) button.classList.add("correct");
+        else if (index === choice) button.classList.add("incorrect");
+      });
+      const correct = choice === activeGame.answer;
+      feedback.className = `feedback ${correct ? "good" : "try"}`;
+      feedback.textContent = `${correct ? "Correct!" : "Not quite."} ${activeGame.explanation}`;
+    }
+
+    Object.keys(subjects).forEach(name => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "subject-tab";
+      button.dataset.subject = name;
+      button.setAttribute("aria-selected", "false");
+      button.textContent = `${subjects[name].icon} ${name}`;
+      button.addEventListener("click", () => selectSubject(name));
+      subjectTabs.append(button);
+    });
+    document.querySelector("#startButton").addEventListener("click", () => selectSubject("Chemistry"));
+  </script>
+</body>
+</html>
