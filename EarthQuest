@@ -88,6 +88,7 @@
     }
     .nav-button:hover, .subject-button:hover { border-color: var(--line); color: var(--ink); }
     .nav-button[aria-current="page"] { color: #11152a; background: var(--aqua); }
+    .nav-button:disabled { opacity: .42; cursor: not-allowed; }
     .subject-button[aria-pressed="true"] { border-color: #645794; color: #eee7ff; background: #302956; }
     .subject-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; }
     .subject-label { margin-right: 3px; color: #9eaccb; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; }
@@ -174,7 +175,50 @@
     .mission-complete { display: none; margin-top: 14px; padding: 17px; border: 1px solid #52bd8c; border-radius: 15px; background: rgb(36 91 68 / 50%); text-align: center; }
     .mission-complete.show { display: block; animation: arrive .4s ease both; }
     .mission-complete strong { display: block; color: #a7ffd2; font-family: Georgia, serif; font-size: 1.45rem; }
+    .finale-card { padding: clamp(24px, 6vw, 58px); text-align: center; }
+    .finale-card .trophy { font-size: 4rem; animation: bob 3s ease-in-out infinite; }
+    .finale-card h2 { margin: 8px 0; color: var(--gold); font-family: Georgia, serif; font-size: clamp(2rem, 6vw, 3.2rem); }
+    .completion-code { display: inline-block; margin: 12px 0; padding: 10px 16px; border: 1px dashed var(--aqua); border-radius: 12px; color: var(--aqua); background: rgb(17 33 49 / 80%); font-family: monospace; font-size: 1.15rem; letter-spacing: .08em; }
+    .progress-checklist { display: grid; max-width: 500px; gap: 8px; margin: 20px auto; text-align: left; }
+    .progress-checklist span { padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-light); }
     .empty-note { padding: 22px; color: var(--muted); text-align: center; }
+    .page-next { display: flex; justify-content: flex-end; margin-top: 20px; }
+    .page-next .primary-button { min-width: 180px; }
+    .city-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(230px, .7fr); gap: 15px; }
+    .city-map, .city-palette { padding: 18px; }
+    .city-map h3, .city-palette h3 { margin-bottom: 5px; color: var(--aqua); font-family: Georgia, serif; }
+    .city-grid { display: grid; grid-template-columns: repeat(5, minmax(48px, 1fr)); gap: 7px; margin-top: 13px; padding: 10px; border: 1px solid #3c5378; border-radius: 16px; background: linear-gradient(145deg, #1c3440, #18213c); }
+    .city-tile { display: grid; min-height: 67px; place-content: center; gap: 1px; border: 1px dashed #617290; border-radius: 10px; color: #b7c8e3; background: rgb(12 18 36 / 40%); cursor: pointer; text-align: center; transition: .18s ease; }
+    .city-tile:hover, .city-tile.over { border-color: var(--aqua); background: rgb(68 129 120 / 25%); }
+    .city-tile.occupied { border-style: solid; border-color: #6984a6; background: #273551; }
+    .city-tile .tile-icon { font-size: 1.5rem; }
+    .city-tile .tile-name { font-size: .68rem; }
+    .city-palette-list { display: grid; gap: 8px; margin-top: 13px; }
+    .city-piece { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border: 1px solid #596584; border-radius: 11px; color: var(--ink); background: linear-gradient(130deg, #2a3557, #202d46); cursor: grab; text-align: left; }
+    .city-piece.selected { border-color: var(--aqua); box-shadow: 0 0 0 2px rgb(115 240 208 / 18%); }
+    .city-piece:disabled { opacity: .43; cursor: default; }
+    .city-count { color: var(--gold); font-weight: 900; }
+    .chart-list { display: grid; gap: 13px; margin: 20px 0; }
+    .chart-row { display: grid; grid-template-columns: minmax(90px, 130px) 1fr 54px; align-items: center; gap: 10px; }
+    .chart-label { color: #dce8ff; font-weight: 800; }
+    .chart-track { height: 24px; overflow: hidden; border: 1px solid #46567b; border-radius: 999px; background: #11182d; }
+    .chart-bar { display: flex; width: 0; height: 100%; align-items: center; justify-content: flex-end; padding-right: 7px; border-radius: inherit; color: #11152a; background: linear-gradient(90deg, #73f0d0, #b29aff, #ffd77a); font-size: .72rem; font-weight: 900; transition: width 1s ease; }
+    .chart-value { color: var(--gold); font-weight: 900; text-align: right; }
+    .certificate-form { display: grid; max-width: 500px; gap: 12px; margin: 22px auto; text-align: left; }
+    .certificate-form label { color: var(--muted); font-weight: 700; }
+    .certificate-form input { width: 100%; margin-top: 6px; padding: 12px; border: 1px solid #526286; border-radius: 10px; color: var(--ink); background: #141b34; font: inherit; }
+    .certificate { display: none; max-width: 780px; margin: 22px auto 0; padding: clamp(20px, 5vw, 45px); border: 3px double var(--gold); border-radius: 18px; background: radial-gradient(ellipse at center, #283858, #151d36); box-shadow: 0 0 35px rgb(255 215 122 / 13%); text-align: center; }
+    .certificate.show { display: block; animation: arrive .45s ease both; }
+    .certificate h3 { margin: 5px 0; color: var(--gold); font-family: Georgia, serif; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+    .certificate-name { margin: 15px 0; color: var(--aqua); font-family: Georgia, serif; font-size: clamp(1.7rem, 6vw, 2.8rem); font-style: italic; overflow-wrap: anywhere; }
+    .certificate-date { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+    @media print {
+      body { color: #17213a; background: white; }
+      .topbar, footer, main > .page:not(#page-finale), #page-finale .finale-card > :not(.certificate) { display: none !important; }
+      #page-finale { display: block !important; }
+      .certificate { display: block !important; color: #17213a; border-color: #9a792b; background: white; box-shadow: none; }
+      .certificate h3, .certificate-name, .certificate-date { color: #173a53; }
+    }
     footer { padding: 0 15px 25px; color: #7785a7; text-align: center; font-size: .85rem; }
     @media (max-width: 740px) {
       .topbar-inner { justify-content: center; }
@@ -182,6 +226,8 @@
       .game-layout { grid-template-columns: 1fr; }
       .inventory-panel { order: -1; }
       .tool-list { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+      .city-layout { grid-template-columns: 1fr; }
+      .city-palette-list { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
     }
     @media (max-width: 500px) {
       .topbar { padding-right: 10px; padding-left: 10px; }
@@ -208,6 +254,9 @@
         <button class="nav-button" data-page="facts">🃏 Fact Cards</button>
         <button class="nav-button" data-page="quiz">🧠 Quiz</button>
         <button class="nav-button" data-page="game">🎮 Arcade</button>
+        <button class="nav-button" data-page="city" id="cityTab" disabled>🏙️ Tech City</button>
+        <button class="nav-button" data-page="results" id="resultsTab" disabled>📊 Results</button>
+        <button class="nav-button" data-page="finale" id="finaleTab" disabled>🎓 Certificate</button>
       </nav>
     </div>
     <div class="subject-strip" aria-label="Choose a science subject">
@@ -232,6 +281,7 @@
       <h2 class="page-heading">Choose your science world</h2>
       <p class="page-lead">Pick a subject above to discover what it studies, then visit its facts, quiz, and arcade pages.</p>
       <div id="subjectOverview"></div>
+      <div class="page-next"><button class="primary-button" data-next="facts">Next: Fact Cards ➜</button></div>
     </section>
 
     <section class="page" id="page-facts">
@@ -239,6 +289,7 @@
       <p class="page-lead">Seven surprising science facts are waiting in each subject. Tap a card to turn it over and reveal the secret!</p>
       <div class="subject-intro glass" id="factsIntro"></div>
       <div class="fact-grid" id="factGrid"></div>
+      <div class="page-next"><button class="primary-button" data-next="quiz">Next: Science Quiz ➜</button></div>
     </section>
 
     <section class="page" id="page-quiz">
@@ -248,6 +299,7 @@
       <div class="quiz-progress"><span id="quizProgressText">0 / 10 answered</span><div class="progress-track"><div class="progress-fill" id="quizProgressBar"></div></div></div>
       <div id="quizQuestions"></div>
       <div class="quiz-actions"><button class="primary-button" id="submitQuiz">🛰️ Submit my answers</button><button class="nav-button" id="retryQuiz">🔀 New question order</button><span class="quiz-result" id="quizResult" role="status" aria-live="polite"></span></div>
+      <div class="page-next"><button class="primary-button" id="nextToArcade" disabled>Next: Science Arcade ➜</button></div>
     </section>
 
     <section class="page" id="page-game">
@@ -271,6 +323,45 @@
         </aside>
       </div>
       <div class="mission-complete" id="missionComplete"><span style="font-size:2rem">🏆 ✨ 🌍</span><strong>MISSION ACCOMPLISHED!</strong><span id="missionSummary"></span><br><button class="primary-button" id="nextMission">Play next mission ➜</button></div>
+      <div class="page-next"><button class="primary-button" id="nextToCity" disabled>Next: Build a Tech City ➜</button></div>
+    </section>
+    <section class="page" id="page-city">
+      <h2 class="page-heading">🌆 Build a Brainy Tech City</h2>
+      <p class="page-lead">Use ideas from all four sciences! Drag or tap the building pieces onto the 20 map squares. Plan a city with 10 homes, a metro, solar power, trees, a science lab, clean water, and a park. Click a placed tile to move it.</p>
+      <div class="city-layout">
+        <div class="city-map glass"><h3>🗺️ City planning map</h3><p class="page-lead">Try grouping homes near the metro and placing trees beside homes. Smart planning earns bonus points!</p><div class="city-grid" id="cityGrid" aria-label="Technology city building grid"></div></div>
+        <aside class="city-palette glass"><h3>🧰 Build pieces</h3><p>Place every piece. Your counters show what is left.</p><div class="city-palette-list" id="cityPalette"></div></aside>
+      </div>
+      <div class="game-footer"><span class="score-badge" id="cityProgress">🏗️ 0 / 20 city pieces placed</span><span id="cityMessage" class="game-message" role="status" aria-live="polite"></span></div>
+      <div class="page-next"><button class="primary-button" id="finishCity" disabled>Finish City & See Results ➜</button></div>
+    </section>
+    <section class="page" id="page-results">
+      <h2 class="page-heading">📊 Your EarthQuest Scoreboard</h2>
+      <p class="page-lead">See how your science missions and thoughtful city plan added up. The bars show your achievement out of 100.</p>
+      <div class="glass" style="padding:22px"><div id="resultsChart" class="chart-list" role="img" aria-label="Achievement chart for science subjects and city planning"></div><p id="overallScore" class="score-badge"></p></div>
+      <div class="page-next"><button class="primary-button" id="nextToCertificate" disabled>Next: Get Your Certificate ➜</button></div>
+    </section>
+    <section class="page" id="page-finale">
+      <div class="finale-card glass">
+        <div class="trophy" aria-hidden="true">🎓🌍</div>
+        <h2>EarthQuest Explorer Certificate</h2>
+        <p class="page-lead" style="margin-right:auto;margin-left:auto">Enter your name to create your mission-accomplished certificate.</p>
+        <form class="certificate-form" id="certificateForm">
+          <label for="explorerName">Explorer name</label>
+          <input id="explorerName" name="explorerName" autocomplete="name" maxlength="60" required placeholder="Type your name here">
+          <button class="primary-button" type="submit">✨ Create my certificate</button>
+        </form>
+        <div class="certificate" id="certificate" aria-live="polite">
+          <div style="font-size:2.5rem">🏆 ✨ 🌍 ✨ 🏆</div>
+          <p>THIS CERTIFICATE IS PROUDLY AWARDED TO</p>
+          <div class="certificate-name" id="certificateName"></div>
+          <h3>MISSION ACCOMPLISHED!</h3>
+          <p>For exploring Chemistry, Physics, Biology, and Geography, completing science missions, and designing a clever technology city.</p>
+          <div class="certificate-date" id="certificateDate"></div>
+        </div>
+        <div class="page-next"><button class="primary-button" id="printCertificate" hidden>🖨️ Print certificate</button></div>
+        <div class="page-next"><button class="nav-button" data-next="home">🏠 Back to EarthQuest Home</button></div>
+      </div>
     </section>
   </main>
   <footer>EarthQuest Science Arcade · Keep exploring, keep wondering! ✨</footer>
@@ -450,6 +541,184 @@
     let missionScore = 0;
     let selectedTool = null;
     let missionFinished = false;
+    const finishedQuizzes = new Set();
+    const finishedMissions = new Set();
+    const quizScores = {};
+    const missionScores = {};
+    const allMissionCount = Object.values(science).reduce((total, subject) => total + subject.games.length, 0);
+    const cityBlueprint = [
+      { id: "home", name: "House", icon: "🏠", count: 10 },
+      { id: "tree", name: "Tree", icon: "🌳", count: 4 },
+      { id: "metro", name: "Metro", icon: "🚇", count: 1 },
+      { id: "solar", name: "Solar", icon: "☀️", count: 2 },
+      { id: "lab", name: "Science lab", icon: "🔬", count: 1 },
+      { id: "water", name: "Water plant", icon: "💧", count: 1 },
+      { id: "park", name: "Park", icon: "🌲", count: 1 }
+    ];
+    let cityTiles = Array(20).fill(null);
+    let selectedCityPiece = null;
+    let cityFinished = false;
+    let cityScore = 0;
+    let resultsVisited = false;
+
+    function updateOverallProgress() {
+      const allSubjectsDone = Object.keys(science).every(name =>
+        finishedQuizzes.has(name) &&
+        science[name].games.every(game => finishedMissions.has(`${name}:${game.title}`)));
+      const cityTab = document.querySelector("#cityTab");
+      cityTab.disabled = !allSubjectsDone;
+      cityTab.title = allSubjectsDone
+        ? "All subject quizzes and arcade missions are complete. Build your technology city!"
+        : `${finishedQuizzes.size}/4 quizzes and ${finishedMissions.size}/${allMissionCount} arcade missions completed`;
+      document.querySelector("#resultsTab").disabled = !cityFinished;
+      document.querySelector("#finaleTab").disabled = !resultsVisited;
+      document.querySelector("#nextToCertificate").disabled = !resultsVisited;
+      document.querySelector("#nextToCity").disabled = !allSubjectsDone;
+    }
+
+    function renderCity() {
+      const grid = document.querySelector("#cityGrid");
+      const palette = document.querySelector("#cityPalette");
+      grid.innerHTML = "";
+      palette.innerHTML = "";
+      cityTiles.forEach((pieceId, index) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = `city-tile${pieceId ? " occupied" : ""}`;
+        tile.dataset.slot = String(index);
+        tile.setAttribute("aria-label", pieceId
+          ? `${cityBlueprint.find(piece => piece.id === pieceId).name}; tap to remove`
+          : `Empty city plot ${index + 1}; drop a building here`);
+        if (pieceId) {
+          const piece = cityBlueprint.find(item => item.id === pieceId);
+          tile.innerHTML = `<span class="tile-icon">${piece.icon}</span><span class="tile-name"></span>`;
+          tile.querySelector(".tile-name").textContent = piece.name;
+        } else {
+          tile.textContent = "＋";
+        }
+        tile.addEventListener("dragover", event => {
+          if (!pieceId && !cityFinished) {
+            event.preventDefault();
+            tile.classList.add("over");
+          }
+        });
+        tile.addEventListener("dragleave", () => tile.classList.remove("over"));
+        tile.addEventListener("drop", event => {
+          event.preventDefault();
+          tile.classList.remove("over");
+          const piece = event.dataTransfer.getData("text/plain");
+          placeCityPiece(piece, index);
+        });
+        tile.addEventListener("click", () => {
+          if (pieceId && !cityFinished) {
+            cityTiles[index] = null;
+            renderCity();
+          } else if (selectedCityPiece && !cityFinished) {
+            placeCityPiece(selectedCityPiece, index);
+          }
+        });
+        grid.append(tile);
+      });
+      cityBlueprint.forEach(piece => {
+        const remaining = piece.count - cityTiles.filter(placed => placed === piece.id).length;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `city-piece${selectedCityPiece === piece.id ? " selected" : ""}`;
+        button.draggable = remaining > 0 && !cityFinished;
+        button.disabled = remaining === 0 || cityFinished;
+        button.innerHTML = `<span>${piece.icon} ${piece.name}</span><span class="city-count"></span>`;
+        button.querySelector(".city-count").textContent = `×${remaining}`;
+        button.addEventListener("dragstart", event => {
+          selectedCityPiece = piece.id;
+          event.dataTransfer.setData("text/plain", piece.id);
+        });
+        button.addEventListener("click", () => {
+          selectedCityPiece = selectedCityPiece === piece.id ? null : piece.id;
+          renderCity();
+          document.querySelector("#cityMessage").textContent = selectedCityPiece
+            ? `Selected ${piece.name}. Now tap an empty city plot.`
+            : "Piece selection cleared.";
+        });
+        palette.append(button);
+      });
+      const placed = cityTiles.filter(Boolean).length;
+      document.querySelector("#cityProgress").textContent = `🏗️ ${placed} / 20 city pieces placed`;
+      document.querySelector("#finishCity").disabled = placed !== 20 || cityFinished;
+      if (!cityFinished) {
+        document.querySelector("#cityMessage").textContent = placed === 20
+          ? "City ready! Submit your design to see the science score."
+          : "Build your city: place all 20 pieces.";
+      }
+      updateOverallProgress();
+    }
+
+    function placeCityPiece(pieceId, index) {
+      if (cityFinished || cityTiles[index] || !cityBlueprint.some(piece => piece.id === pieceId)) return;
+      const piece = cityBlueprint.find(item => item.id === pieceId);
+      if (cityTiles.filter(placed => placed === pieceId).length >= piece.count) {
+        document.querySelector("#cityMessage").textContent = `You have placed all ${piece.count} ${piece.name.toLowerCase()} pieces.`;
+        return;
+      }
+      cityTiles[index] = pieceId;
+      selectedCityPiece = null;
+      document.querySelector("#cityMessage").textContent = `${piece.icon} ${piece.name} placed!`;
+      renderCity();
+    }
+
+    function calculateCityScore() {
+      const metro = cityTiles.indexOf("metro");
+      const houses = cityTiles.map((piece, index) => piece === "home" ? index : -1).filter(index => index >= 0);
+      const greenery = cityTiles.map((piece, index) => piece === "tree" || piece === "park" ? index : -1).filter(index => index >= 0);
+      const nearMetro = houses.filter(house => {
+        const distance = Math.abs(Math.floor(house / 5) - Math.floor(metro / 5)) + Math.abs((house % 5) - (metro % 5));
+        return distance <= 2;
+      }).length;
+      const nearGreenery = houses.filter(house => greenery.some(green => {
+        const distance = Math.abs(Math.floor(house / 5) - Math.floor(green / 5)) + Math.abs((house % 5) - (green % 5));
+        return distance <= 1;
+      })).length;
+      return 60 + Math.round(nearMetro * 2) + Math.round(nearGreenery * 2);
+    }
+
+    function finishCity() {
+      if (cityTiles.filter(Boolean).length !== 20 || cityFinished) return;
+      cityScore = calculateCityScore();
+      cityFinished = true;
+      document.querySelector("#cityProgress").textContent = `🏙️ City complete · ${cityScore}/100 planning points`;
+      document.querySelector("#cityMessage").textContent = "Amazing city! Your transport, green spaces, and science technology have been scored.";
+      renderCity();
+      document.querySelector("#cityProgress").textContent = `🏙️ City complete · ${cityScore}/100 planning points`;
+      cityFinished = true;
+      updateOverallProgress();
+      showPage("results");
+    }
+
+    function renderResults() {
+      const chart = document.querySelector("#resultsChart");
+      chart.innerHTML = "";
+      const rows = Object.entries(science).map(([name, subject]) => {
+        const quizPercent = ((quizScores[name] || 0) / 10) * 100;
+        const maxMissionPoints = subject.games.length * 30;
+        const wonMissionPoints = subject.games.reduce((sum, game) => sum + (missionScores[`${name}:${game.title}`] || 0), 0);
+        const missionPercent = maxMissionPoints ? (wonMissionPoints / maxMissionPoints) * 100 : 0;
+        return { label: `${subject.icon} ${name}`, score: Math.round((quizPercent + missionPercent) / 2) };
+      });
+      rows.push({ label: "🏙️ Tech city", score: cityScore });
+      rows.forEach(row => {
+        const line = document.createElement("div");
+        line.className = "chart-row";
+        line.innerHTML = `<span class="chart-label"></span><div class="chart-track"><div class="chart-bar"></div></div><span class="chart-value"></span>`;
+        line.querySelector(".chart-label").textContent = row.label;
+        line.querySelector(".chart-bar").style.width = `${row.score}%`;
+        line.querySelector(".chart-bar").textContent = row.score ? `${row.score}%` : "";
+        line.querySelector(".chart-value").textContent = `${row.score}/100`;
+        chart.append(line);
+      });
+      const average = Math.round(rows.reduce((sum, row) => sum + row.score, 0) / rows.length);
+      document.querySelector("#overallScore").textContent = `🌟 Overall EarthQuest achievement: ${average}/100`;
+      resultsVisited = true;
+      updateOverallProgress();
+    }
 
     function showPage(name) {
       activePage = name;
@@ -462,6 +731,8 @@
       if (name === "quiz") startQuiz();
       if (name === "game") renderMission();
       if (name === "subjects") renderSubjectOverview();
+      if (name === "city") renderCity();
+      if (name === "results") renderResults();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -473,6 +744,7 @@
       missionStep = 0;
       missionScore = 0;
       missionFinished = false;
+      document.querySelector("#nextToArcade").disabled = !finishedQuizzes.has(name);
       if (activePage === "facts") renderFacts();
       if (activePage === "quiz") startQuiz();
       if (activePage === "game") renderMission();
@@ -571,6 +843,7 @@
       document.querySelector("#quizResult").textContent = "";
       document.querySelector("#submitQuiz").disabled = false;
       document.querySelector("#retryQuiz").disabled = false;
+      document.querySelector("#nextToArcade").disabled = !finishedQuizzes.has(activeSubject);
       updateQuizProgress();
     }
 
@@ -603,6 +876,10 @@
         card.querySelectorAll("input").forEach(input => input.disabled = true);
       });
       quizSubmitted = true;
+      finishedQuizzes.add(activeSubject);
+      quizScores[activeSubject] = score;
+      document.querySelector("#nextToArcade").disabled = false;
+      updateOverallProgress();
       result.style.color = "#73f0d0";
       result.textContent = score === 10 ? "🌟 Perfect orbit! 10 / 10!" : `🪐 Quiz complete! Your score: ${score} / 10.`;
       document.querySelector("#submitQuiz").disabled = true;
@@ -632,6 +909,7 @@
         document.querySelector("#toolList").innerHTML = "";
         document.querySelector("#missionSummary").textContent = ` ${game.summary} You earned ${missionScore} stars.`;
         document.querySelector("#missionComplete").classList.add("show");
+        document.querySelector("#nextToCity").disabled = document.querySelector("#cityTab").disabled;
         return;
       }
       const step = game.steps[missionStep];
@@ -678,6 +956,10 @@
         const game = science[activeSubject].games[missionIndex % science[activeSubject].games.length];
         if (missionStep >= game.steps.length) {
           missionFinished = true;
+          finishedMissions.add(`${activeSubject}:${game.title}`);
+          missionScores[`${activeSubject}:${game.title}`] = missionScore;
+          updateOverallProgress();
+          document.querySelector("#nextToCity").disabled = document.querySelector("#cityTab").disabled;
           document.querySelector("#missionSummary").textContent = ` ${game.summary} You earned ${missionScore} stars.`;
           document.querySelector("#missionComplete").classList.add("show");
         } else {
@@ -692,6 +974,8 @@
     document.querySelectorAll(".nav-button[data-page]").forEach(button =>
       button.addEventListener("click", () => showPage(button.dataset.page)));
     document.querySelector("#launchButton").addEventListener("click", () => showPage("subjects"));
+    document.querySelectorAll("[data-next]").forEach(button =>
+      button.addEventListener("click", () => showPage(button.dataset.next)));
     document.querySelector("#submitQuiz").addEventListener("click", submitQuiz);
     document.querySelector("#retryQuiz").addEventListener("click", startQuiz);
     document.querySelector("#nextMission").addEventListener("click", () => {
@@ -702,6 +986,25 @@
       missionFinished = false;
       renderMission();
     });
+    document.querySelector("#nextToArcade").addEventListener("click", () => showPage("game"));
+    document.querySelector("#nextToCity").addEventListener("click", () => {
+      if (!document.querySelector("#cityTab").disabled) showPage("city");
+    });
+    document.querySelector("#finishCity").addEventListener("click", finishCity);
+    document.querySelector("#nextToCertificate").addEventListener("click", () => {
+      if (resultsVisited) showPage("finale");
+    });
+    document.querySelector("#certificateForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.querySelector("#explorerName").value.trim();
+      if (!name) return;
+      document.querySelector("#certificateName").textContent = name;
+      document.querySelector("#certificateDate").textContent =
+        `Awarded on ${new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date())}`;
+      document.querySelector("#certificate").classList.add("show");
+      document.querySelector("#printCertificate").hidden = false;
+    });
+    document.querySelector("#printCertificate").addEventListener("click", () => window.print());
     const dropZone = document.querySelector("#dropZone");
     dropZone.addEventListener("dragover", event => {
       event.preventDefault();
@@ -726,6 +1029,7 @@
     });
 
     makeSubjectButtons();
+    updateOverallProgress();
     renderSubjectOverview();
     renderFacts();
     startQuiz();
